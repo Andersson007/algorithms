@@ -26,18 +26,22 @@ durations = [3, 2, 1, 5, 4]
 #   so 0 + 1 = 1
 
 # Best explanation:
-# [3, 2, 1] -> 0 + 3 + (3 + 2) = 8
-# [1, 2, 3] -> 0 + 1 + (1 + 2) = 4
+# [3, 2, 1] -> (0 + 3) + (3 + 2) = 8
+# [1, 2, 3] -> (0 + 1) + (1 + 2) = 4
 
 # Time: O(n log n) as we sort
 # Space: O(1) as we don't take extra space
 def min_waiting_time(durations):
     durations.sort()
+
+    # The waiting time of the first query is always 0
+    # We need to track the cumulative time at each iteration
+    # in brakets (0 + 1) + (0 + 1 + 2) + (0 + 1 + 2 + 3) + ...
     cumulative_time = 0
     total_wait_time = 0
 
-    for time in durations[:-1]:  # We don't count the last time
-        cumulative_time += time
+    for i in range(len(durations) - 1):  # We don't count the last time
+        cumulative_time += durations[i]
         total_wait_time += cumulative_time
 
     return total_wait_time
